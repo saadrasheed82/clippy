@@ -1,0 +1,14 @@
+{
+  "name": "openshorts-local-dev",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently -k -n backend,renderer,frontend -c cyan,magenta,green \"python -m uvicorn app:app --host 0.0.0.0 --port 8000\" \"npm run dev --prefix render-service\" \"npm run dev --prefix dashboard -- --host 0.0.0.0 --port 5175\"",
+    "dev:backend": "python -m uvicorn app:app --host 0.0.0.0 --port 8000",
+    "dev:renderer": "npm run dev --prefix render-service",
+    "dev:frontend": "npm run dev --prefix dashboard -- --host 0.0.0.0 --port 5175",
+    "build": "npm run build --prefix dashboard"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
